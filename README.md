@@ -1,27 +1,28 @@
-# Moonful 月月有余 · V0.3
+# Moonful 月月有余 · V0.4
 
 Offline-first reverse budgeting. No backend, analytics or external dependencies.
 
-## Update from V0.2 (keep your data)
+## Update from V0.3 (keep your data)
 
-1. On the currently installed Moonful, open 设置 → 数据与隐私 → 完整备份（JSON） → 导出. Save the backup privately. Never upload it to GitHub.
-2. Use the **existing** cyc830/moonful repository and main branch. Upload the new index.html and sw.js together, replacing the files of the same name at the repository root. The icons and manifest are unchanged; README.md can also be replaced.
-3. Wait for GitHub Pages deployment to finish. Open Moonful at the same URL, https://cyc830.github.io/moonful/ using the same browser/app. When the update prompt appears, tap it. If no prompt appears, close other Moonful tabs/app windows and reopen online; allow time for the service worker to check. Do not clear site data, reset the ledger or reinstall just to update.
-4. In 设置, verify V0.3. Check existing transactions, funds and roommate net balances. Test a sample record and export a fresh backup. If the app unexpectedly appears empty, do not initialize a new ledger; verify the URL and use your private backup if needed.
+1. In the installed Moonful app: 设置 → 数据与隐私 → 完整备份（JSON） → 导出. Save the backup privately; never upload it to GitHub.
+2. Use the same cyc830/moonful repository and main branch. Replace **index.html and sw.js** at the repository root in the same commit. Icons and manifest are unchanged. README.md can also be replaced.
+3. Click Commit changes and wait for GitHub Pages deployment on the Actions tab. Open the same installed app online at https://cyc830.github.io/moonful/ and accept 新版本 · 点击更新 when offered. If needed close other Moonful windows, then reopen online.
+4. Verify V0.4 under 设置, and check existing transactions, roommate balance and funds. Do not clear site data, reinstall, reset, or create a new ledger if the app appears empty. Check the existing URL/profile and restore your backup if necessary.
 
-Database name (moonful-ledger), store (ledger), state key and data schema version (1) are unchanged. V0.2 JSON backups remain compatible; new fund confirmation logs and transaction/settlement times are optional additive fields. Old records do not acquire invented times. Updating the cached app assets is not a database reset.
+Database name (moonful-ledger), store (ledger), state key, schema version (1) and financial calculation functions remain unchanged. V0.3 and V0.2 JSON backups remain compatible.
 
-## What's new
+## V0.4 changes
 
-- Roommate statement: shared expenses and settlement transfers, time (if available), notes, category, total and both shares, direction and net change. Search and filter by month/type. Old transfers/expenses remain in the list, since the net settlement does not mark each item individually.
-- All funds: confirmed actual net amount, planned balance, contribution progress, and pending confirmations. Confirm deposits against the relevant current or past budget month; may be partial. Confirm only money actually deposited. Withdrawals from either type of fund decrease confirmed net savings and are recorded with date, time and note. Existing withdrawals remain unchanged. Legacy past contributions were budget allocations, not necessarily real deposits. Review before confirming. If old withdrawals exceed recorded actual deposits, a negative confirmed net amount is displayed until reconciled.
-- Fund detail, bill history, JSON and CSV include deposit confirmation records. Legacy aggregate confirmations appear with month only. Opening balances are taken as the existing entered amount. Actual verified new fund conversions remain counted as savings; unverified legacy conversions stay as separate bookkeeping records.
-- Fund withdrawals remain within an open budget month; archived expenses and withdrawals are read-only. Historical deposit confirmations can be added from the fund page. No cloud synchronization.
+- Compact roommate statement: date, type, note, and net amount affecting roommate balance. One month selector (or all months); current outstanding amount always covers all months. Tap a note to view exact time and full purchase/share amounts. Register settlements via a separate compact form.
+- Export selected statement as copyable text, TXT, CSV or locally generated PNG. Long image statements are split into numbered PNG pages, and each page displays the same whole-selection subtotal and current all-month balance. No financial data is sent to a server.
+- Compact single-column fund list: confirmed balance, deposit status, optional goal and direct deposit action. Tap the fund to see its withdrawal action, four-column history and expandable budget/history figures. Tap a history note for details or editing an eligible withdrawal. Fund settings remain accessible inside the detail view. Legacy unconfirmed planned contributions remain distinct from confirmed balances.
+- Remove decorative copy and target-free filler labels. Essential accounting and safety notices remain.
+- Existing confirmed deposits, withdrawals, dated notes, old records, budgets and settlement records are preserved. Old dates without recorded times have not been invented.
 
 ## New installation
 
-Upload index.html, sw.js, manifest.webmanifest, icon-192.png, icon-512.png to the root of a public GitHub repository. Settings → Pages → Deploy from a branch → main → / (root). Open HTTPS URL, wait for app cache, install from browser.
+Upload index.html, sw.js, manifest.webmanifest, icon-192.png, icon-512.png to the root of a public GitHub repository. Settings → Pages → Deploy from a branch → main → / (root). Open the HTTPS URL and install from the browser.
 
 ## Data and future updates
 
-Records are stored locally in IndexedDB. Different browsers, devices and origins may have separate ledgers. Browser storage can be erased; keep regular JSON backups. No encryption or synchronization. Keep same URL and increment service-worker cache version each release. Export a backup before updates.
+Records stay in local IndexedDB. Different browsers/devices/origins may use independent storage. No encryption or sync; keep regular JSON backups. Retain the same URL and increment the service-worker cache version in each release.
