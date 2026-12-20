@@ -1,5 +1,5 @@
 const PREFIX='moonful-'+self.registration.scope+'-';
-const CACHE=PREFIX+'v0.2.0';
+const CACHE=PREFIX+'v0.3.0';
 const URLS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(URLS.map(u=>new Request(new URL(u,self.registration.scope),{cache:'reload'})));})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(PREFIX)&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
